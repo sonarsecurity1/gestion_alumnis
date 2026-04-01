@@ -1,0 +1,61 @@
+package sn.esmt.gestionalumnis.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import sn.esmt.gestionalumnis.model.Alumni;
+import sn.esmt.gestionalumnis.service.IAlumniService;
+
+import java.util.List;
+import java.util.Optional;
+
+@Controller
+@RequestMapping("/alumnis")
+public class AlumniController {
+
+    @Autowired
+    private IAlumniService alumniService;
+
+    @GetMapping
+    public String getAllAlumnis(Model model) {
+        List<Alumni> alumnis = alumniService.getAllAlumnis();
+        model.addAttribute("alumnis", alumnis);
+        return "alumnis";
+    }
+
+    @GetMapping("/new")
+    public String showAddForm(Model model) {
+        model.addAttribute("alumni", new Alumni());
+        return "form";
+    }
+
+    @PostMapping("/save")
+    public String saveAlumni(@ModelAttribute("alumni") Alumni alumni) {
+        alumniService.newAlumni(alumni);
+        return "redirect:/alumnis";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable("id") int id, Model model) {
+        Optional<Alumni> alumni = alumniService.getAlumni(id);
+        if (alumni.isPresent()) {
+            model.addAttribute("alumni", alumni.get());
+            return "form";
+        } else {
+            return "redirect:/alumnis";
+        }
+    }
+
+    @PostMapping("/update/{id}")
+    public String updateAlumni(@PathVariable("id") int id, @ModelAttribute("alumni") Alumni alumni) {
+        alumniService.updateAlumni(id, alumni);
+        return "redirect:/alumnis";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteAlumni(@PathVariable("id") int id) {
+        alumniService.deleteAlumni(id);
+        return "redirect:/alumnis";
+    }
+}

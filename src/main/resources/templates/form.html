@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Alumni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0" th:text="${alumni.id == 0 ? 'Ajouter un Alumni' : 'Modifier Alumni'}">
+                            Formulaire Alumni</h2>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{${alumni.id == 0 ? '/alumnis/save' : '/alumnis/update/' + alumni.id}}"
+                            th:object="${alumni}" method="post">
+
+                            <div class="mb-3">
+                                <label for="matricule" class="form-label">Matricule</label>
+                                <input type="text" class="form-control" id="matricule" th:field="*{matricule}" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nom" class="form-label">Nom</label>
+                                    <input type="text" class="form-control" id="nom" th:field="*{nom}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="prenom" class="form-label">Prénom</label>
+                                    <input type="text" class="form-control" id="prenom" th:field="*{prenom}" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="promotion" class="form-label">Promotion</label>
+                                    <input type="text" class="form-control" id="promotion" th:field="*{promotion}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="diplomeSortie" class="form-label">Diplôme de Sortie</label>
+                                    <input type="text" class="form-control" id="diplomeSortie"
+                                        th:field="*{diplomeSortie}">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="anneeSoutenance" class="form-label">Année Soutenance</label>
+                                <input type="number" class="form-control" id="anneeSoutenance"
+                                    th:field="*{anneeSoutenance}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="sujetMemoire" class="form-label">Sujet Mémoire</label>
+                                <textarea class="form-control" id="sujetMemoire" th:field="*{sujetMemoire}"
+                                    rows="2"></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="sexe" class="form-label">Sexe</label>
+                                    <select class="form-select" id="sexe" th:field="*{sexe}">
+                                        <option value="M">M</option>
+                                        <option value="F">F</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-8 mb-3">
+                                    <label for="nationalite" class="form-label">Nationalité</label>
+                                    <input type="text" class="form-control" id="nationalite" th:field="*{nationalite}">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="situationPro" class="form-label">Situation Professionnelle en cours</label>
+                                <input type="text" class="form-control" id="situationPro" th:field="*{situationPro}">
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                                <a href="/alumnis" class="btn btn-secondary">Annuler</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
