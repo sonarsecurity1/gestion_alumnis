@@ -1,7 +1,6 @@
 package sn.esmt.gestionalumnis.service;
 
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import sn.esmt.gestionalumnis.model.Alumni;
 import sn.esmt.gestionalumnis.repository.AlumniRepository;
@@ -12,8 +11,11 @@ import java.util.Optional;
 @Service
 public class AlumniServiceImpl implements IAlumniService {
 
-    @Autowired
-    private AlumniRepository alumniRepository;
+    private final AlumniRepository alumniRepository;
+
+    public AlumniServiceImpl(AlumniRepository alumniRepository) {
+        this.alumniRepository = alumniRepository;
+    }
 
     @Override
     @Transactional

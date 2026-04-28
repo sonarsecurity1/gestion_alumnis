@@ -1,6 +1,5 @@
 package sn.esmt.gestionalumnis.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +13,11 @@ import java.util.List;
 @RequestMapping("/home")
 public class HomeController {
 
-    @Autowired
-    private AlumniRepository alumniRepository;
+    private final AlumniRepository alumniRepository;
+
+    public HomeController(AlumniRepository alumniRepository) {
+        this.alumniRepository = alumniRepository;
+    }
 
     @GetMapping
     public String home(Model model) {

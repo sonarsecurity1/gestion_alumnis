@@ -1,6 +1,5 @@
 package sn.esmt.gestionalumnis.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -18,13 +17,16 @@ public class AlumniController {
     private static final String REDIRECT = "redirect:/alumnis";
     private static final String FORM = "form";
 
-    @Autowired
-    private IAlumniService alumniService;
+    private final IAlumniService alumniService;
+
+    public AlumniController(IAlumniService alumniService) {
+        this.alumniService = alumniService;
+    }
 
     @GetMapping
     public String getAllAlumnis(Model model) {
         List<Alumni> alumnis = alumniService.getAllAlumnis();
-        model.addAttribute("alumnis", alumnis);
+        model.addAttribute(LIST_ALUMNIS, alumnis);
         return LIST_ALUMNIS;
     }
 
@@ -60,6 +62,6 @@ public class AlumniController {
     @GetMapping("/delete/{id}")
     public String deleteAlumni(@PathVariable("id") int id) {
         alumniService.deleteAlumni(id);
-        return "redirect:/alumnis";
+        return REDIRECT;
     }
 }
