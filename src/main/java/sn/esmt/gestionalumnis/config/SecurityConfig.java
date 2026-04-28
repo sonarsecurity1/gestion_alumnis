@@ -10,6 +10,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    private static final String LOGIN = "/login";
+    private static final String HOME = "/home";
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -18,17 +21,17 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
             .formLogin((form) -> form
-                .loginPage("/login")
+                .loginPage(LOGIN)
                 .usernameParameter("matricule")
                 .permitAll()
-                .defaultSuccessUrl("/home", true) 
+                .defaultSuccessUrl(HOME, true)
             )
             .oauth2Login((oauth2) -> oauth2
-                .loginPage("/login")
-                .defaultSuccessUrl("/home", true)
+                .loginPage(LOGIN)
+                .defaultSuccessUrl(HOME, true)
             )
             .logout((logout) -> logout
-                .logoutSuccessUrl("/login")
+                .logoutSuccessUrl(LOGIN)
                 .permitAll()
             );
 

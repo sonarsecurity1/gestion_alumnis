@@ -14,6 +14,10 @@ import java.util.Optional;
 @RequestMapping("/alumnis")
 public class AlumniController {
 
+    private static final String LIST_ALUMNIS = "alumnis";
+    private static final String REDIRECT = "redirect:/alumnis";
+    private static final String FORM = "form";
+
     @Autowired
     private IAlumniService alumniService;
 
@@ -21,19 +25,19 @@ public class AlumniController {
     public String getAllAlumnis(Model model) {
         List<Alumni> alumnis = alumniService.getAllAlumnis();
         model.addAttribute("alumnis", alumnis);
-        return "alumnis";
+        return LIST_ALUMNIS;
     }
 
     @GetMapping("/new")
     public String showAddForm(Model model) {
         model.addAttribute("alumni", new Alumni());
-        return "form";
+        return FORM;
     }
 
     @PostMapping("/save")
     public String saveAlumni(@ModelAttribute("alumni") Alumni alumni) {
         alumniService.newAlumni(alumni);
-        return "redirect:/alumnis";
+        return REDIRECT;
     }
 
     @GetMapping("/edit/{id}")
@@ -41,16 +45,16 @@ public class AlumniController {
         Optional<Alumni> alumni = alumniService.getAlumni(id);
         if (alumni.isPresent()) {
             model.addAttribute("alumni", alumni.get());
-            return "form";
+            return FORM;
         } else {
-            return "redirect:/alumnis";
+            return REDIRECT;
         }
     }
 
     @PostMapping("/update/{id}")
     public String updateAlumni(@PathVariable("id") int id, @ModelAttribute("alumni") Alumni alumni) {
         alumniService.updateAlumni(id, alumni);
-        return "redirect:/alumnis";
+        return REDIRECT;
     }
 
     @GetMapping("/delete/{id}")

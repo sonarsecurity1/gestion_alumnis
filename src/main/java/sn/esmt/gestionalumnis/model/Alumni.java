@@ -4,8 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+
 public class Alumni {
 
     @Id
@@ -22,21 +27,7 @@ public class Alumni {
     private String nationalite;
     private String situationPro;
 
-    public Alumni() {
-    }
 
-    public Alumni(String matricule, String nom, String prenom, String promotion, String diplomeSortie, int anneeSoutenance, String sujetMemoire, String sexe, String nationalite, String situationPro) {
-        this.matricule = matricule;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.promotion = promotion;
-        this.diplomeSortie = diplomeSortie;
-        this.anneeSoutenance = anneeSoutenance;
-        this.sujetMemoire = sujetMemoire;
-        this.sexe = sexe;
-        this.nationalite = nationalite;
-        this.situationPro = situationPro;
-    }
 
     public int getId() {
         return id;
